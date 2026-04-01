@@ -13,6 +13,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,8 +30,14 @@ fun AppPager(
     onSwipePageEnabledChange: (Boolean) -> Unit,
     restoreLastPageEnabled: Boolean,
     onRestoreLastPageEnabledChange: (Boolean) -> Unit,
+    compressionQuality: Int,
+    onCompressionQualityChange: (Int) -> Unit,
+    compressionMaxSize: Int,
+    onCompressionMaxSizeChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val cropPageState = remember { CropPageState() }
+
     HorizontalPager(
         state = pagerState,
         userScrollEnabled = swipePageEnabled,
@@ -39,12 +46,21 @@ fun AppPager(
         val currentPage = pages[page]
 
         when (currentPage.key) {
-            "crop" -> ImageCropperPage(modifier = Modifier.fillMaxSize())
+            "crop" -> ImageCropperPage(
+                state = cropPageState,
+                compressionQuality = compressionQuality,
+                compressionMaxSize = compressionMaxSize,
+                modifier = Modifier.fillMaxSize(),
+            )
             "settings" -> SettingsPage(
                 swipePageEnabled = swipePageEnabled,
                 onSwipePageEnabledChange = onSwipePageEnabledChange,
                 restoreLastPageEnabled = restoreLastPageEnabled,
                 onRestoreLastPageEnabledChange = onRestoreLastPageEnabledChange,
+                compressionQuality = compressionQuality,
+                onCompressionQualityChange = onCompressionQualityChange,
+                compressionMaxSize = compressionMaxSize,
+                onCompressionMaxSizeChange = onCompressionMaxSizeChange,
                 modifier = Modifier.fillMaxSize(),
             )
             else -> Box(

@@ -41,6 +41,12 @@ fun YaYaToolsApp() {
     var restoreLastPageEnabled by remember {
         mutableStateOf(settingsRepository.isRestoreLastPageEnabled())
     }
+    var compressionQuality by remember {
+        mutableStateOf(settingsRepository.getCompressionQuality())
+    }
+    var compressionMaxSize by remember {
+        mutableStateOf(settingsRepository.getCompressionMaxSize())
+    }
     val initialPage = remember(restoreLastPageEnabled) {
         if (restoreLastPageEnabled) {
             settingsRepository.getLastPage().coerceIn(0, pages.lastIndex)
@@ -127,6 +133,16 @@ fun YaYaToolsApp() {
                     if (enabled) {
                         settingsRepository.setLastPage(pagerState.currentPage)
                     }
+                },
+                compressionQuality = compressionQuality,
+                onCompressionQualityChange = { quality ->
+                    compressionQuality = quality
+                    settingsRepository.setCompressionQuality(quality)
+                },
+                compressionMaxSize = compressionMaxSize,
+                onCompressionMaxSizeChange = { size ->
+                    compressionMaxSize = size
+                    settingsRepository.setCompressionMaxSize(size)
                 },
                 modifier = Modifier.fillMaxSize(),
             )
